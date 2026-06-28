@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comunicação Inteligente — Vista Campinas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS Vista Campinas ──────────────────────────────── */
+    :root {
+      --verde-escuro:  #1C3829;   /* floresta profunda — cor dominante */
+      --verde-medio:   #2D5A3D;   /* verde jardim */
+      --verde-suave:   #4A7C5F;   /* acento secundário */
+      --ouro:          #B8962E;   /* detalhe premium */
+      --ouro-claro:    #F0E6C0;   /* fundo dourado suave */
+      --creme:         #F9F6F0;   /* fundo principal */
+      --creme-escuro:  #EDE8DE;   /* separador */
+      --branco:        #FFFFFF;
+      --texto:         #1A1A17;
+      --subtexto:      #4A4A42;
+      --radius:        8px;
+      --radius-lg:     16px;
+    }
+
+    /* ── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      color: var(--texto);
+      background: var(--creme);
+      line-height: 1.7;
+    }
+
+    /* ── TIPOGRAFIA ─────────────────────────────────────────── */
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      line-height: 1.2;
+    }
+    h1 { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 700; }
+    h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 600; }
+    h3 { font-size: clamp(1.1rem, 3vw, 1.4rem); font-weight: 600; }
+    p  { color: var(--subtexto); font-size: 0.95rem; }
+
+    .label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ouro);
+    }
+
+    /* ── CONTAINER ──────────────────────────────────────────── */
+    .wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── NAV ────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(28, 56, 41, 0.97);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 0 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      height: 52px;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    .nav-logo {
+      height: 28px;
+      width: auto;
+      margin-right: 12px;
+      flex-shrink: 0;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(255,255,255,0.2);
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+    nav a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.73rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      padding: 5px 10px;
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+    nav a:hover, nav a.ativo {
+      color: var(--branco);
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* ── CAPA ───────────────────────────────────────────────── */
+    #capa {
+      background: var(--verde-escuro);
+      padding: 80px 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* textura sutil de fundo */
+    #capa::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 110% 10%, rgba(184,150,46,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at -10% 90%, rgba(45,90,61,0.6) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    #capa .wrapper { position: relative; }
+    .capa-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 40px;
+      display: block;
+      filter: brightness(0) invert(1);
+      opacity: 0.95;
+    }
+    #capa .label { margin-bottom: 14px; }
+    #capa h1 {
+      color: var(--branco);
+      margin-bottom: 18px;
+      max-width: 560px;
+    }
+    #capa h1 em {
+      font-style: italic;
+      color: var(--ouro-claro);
+    }
+    #capa .subtitulo {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 500px;
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+    .capa-card {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(184,150,46,0.3);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      max-width: 520px;
+    }
+    .capa-card .cc-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .capa-card p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.55;
+    }
+
+    /* ── SEÇÕES GENÉRICAS ───────────────────────────────────── */
+    section { padding: 64px 0; }
+    section + section { border-top: 1px solid var(--creme-escuro); }
+    .sec-header { margin-bottom: 28px; }
+    .sec-header h2 { color: var(--verde-escuro); margin-top: 10px; }
+    .sec-header p { margin-top: 12px; }
+
+    /* ── SEÇÃO BRANCA ───────────────────────────────────────── */
+    .bg-branco { background: var(--branco); }
+    .bg-creme  { background: var(--creme); }
+    .bg-verde  { background: var(--verde-escuro); }
+    .bg-verde-m{ background: var(--verde-medio); }
+
+    /* ── NÚMERO IMPACTO ─────────────────────────────────────── */
+    .impacto {
+      background: var(--verde-escuro);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      text-align: center;
+      margin: 28px 0;
+    }
+    .impacto .num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(3.5rem, 12vw, 5.5rem);
+      font-weight: 700;
+      color: var(--ouro-claro);
+      line-height: 1;
+      display: block;
+    }
+    .impacto .desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* ── CARDS REALIDADE ────────────────────────────────────── */
+    .cards-lista { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .card-r {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--creme);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border: 1px solid var(--creme-escuro);
+    }
+    .card-r .ico { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .card-r strong { display: block; font-size: 0.9rem; color: var(--texto); margin-bottom: 4px; }
+    .card-r p { font-size: 0.85rem; }
+
+    /* ── GRID PROBLEMAS ─────────────────────────────────────── */
+    .grid-prob {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    @media (max-width: 480px) { .grid-prob { grid-template-columns: 1fr; } }
+    .prob-item {
+      background: var(--ouro-claro);
+      border-left: 3px solid var(--ouro);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 14px 16px;
+    }
+    .prob-item strong {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ouro);
+      margin-bottom: 5px;
+    }
+    .prob-item p { font-size: 0.84rem; }
+
+    /* ── PROPOSTA INTRO ─────────────────────────────────────── */
+    .proposta-destaque {
+      background: var(--verde-escuro);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      margin: 24px 0 32px;
+    }
+    .proposta-destaque p {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .proposta-destaque .ouro-text {
+      color: var(--ouro-claro);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    /* ── LINHA DO TEMPO ─────────────────────────────────────── */
+    .fases { display: flex; flex-direction: column; gap: 0; }
+    .fase {
+      display: flex;
+      gap: 16px;
+      cursor: default;
+    }
+    .fase-eixo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      width: 38px;
+    }
+    .fase-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: transform 0.25s;
+    }
+    .fase:hover .fase-num { transform: scale(1.08); }
+    .fase-num.atual { background: var(--ouro); color: var(--verde-escuro); }
+    .fase-num.prox  { background: var(--verde-medio); color: var(--branco); }
+    .fase-num.fut   { background: var(--creme-escuro); color: var(--subtexto); border: 1px solid var(--creme-escuro); }
+    .fase-conector {
+      width: 2px;
+      flex: 1;
+      background: var(--creme-escuro);
+      margin: 5px 0;
+      min-height: 20px;
+    }
+    .fase:last-child .fase-conector { display: none; }
+    .fase-conteudo {
+      flex: 1;
+      background: var(--branco);
+      border: 1px solid var(--creme-escuro);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .fase:hover .fase-conteudo {
+      border-color: var(--verde-suave);
+      box-shadow: 0 2px 12px rgba(28,56,41,0.08);
+    }
+    .fase-titulo {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--verde-escuro);
+      margin-bottom: 5px;
+    }
+    .fase-desc { font-size: 0.82rem; line-height: 1.55; }
+    .fase-badge {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+    .badge-atual { background: var(--ouro-claro); color: #7A6010; }
+    .badge-prox  { background: #E3EDE6; color: var(--verde-medio); }
+    .badge-fut   { background: var(--creme-escuro); color: #888; }
+
+    /* ── PEDIDO ─────────────────────────────────────────────── */
+    .pedido-card {
+      background: var(--branco);
+      border: 1px solid var(--creme-escuro);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      margin-top: 24px;
+    }
+    .pedido-card h3 {
+      color: var(--verde-escuro);
+      margin-bottom: 20px;
+    }
+    .check-lista { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .check-lista li {
+      display: flex;
+      gap: 13px;
+      font-size: 0.88rem;
+      color: var(--subtexto);
+      line-height: 1.5;
+    }
+    .check-lista li::before {
+      content: '✓';
+      color: var(--verde-suave);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: -1px;
+    }
+
+    .exp-card {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--ouro-claro);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-top: 14px;
+      border: 1px solid rgba(184,150,46,0.25);
+    }
+    .exp-card .ico { font-size: 1.3rem; flex-shrink: 0; }
+    .exp-card strong { display: block; font-size: 0.88rem; color: var(--verde-escuro); margin-bottom: 4px; }
+    .exp-card p { font-size: 0.83rem; }
+
+    /* ── GARANTIAS ──────────────────────────────────────────── */
+    .grid-gar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    @media (max-width: 480px) { .grid-gar { grid-template-columns: 1fr; } }
+    .gar-card {
+      background: var(--creme);
+      border: 1px solid var(--creme-escuro);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+    .gar-card:hover { border-color: var(--verde-suave); }
+    .gar-card .ico { font-size: 1.4rem; display: block; margin-bottom: 10px; }
+    .gar-card strong { display: block; font-size: 0.85rem; color: var(--verde-escuro); margin-bottom: 5px; }
+    .gar-card p { font-size: 0.8rem; }
+
+    /* ── FECHAMENTO ─────────────────────────────────────────── */
+    #fechamento {
+      background: var(--verde-escuro);
+      position: relative;
+      overflow: hidden;
+    }
+    #fechamento::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 100% 0%, rgba(184,150,46,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    #fechamento .wrapper { position: relative; }
+    #fechamento .label { margin-bottom: 12px; }
+    #fechamento h2 { color: var(--branco); margin-bottom: 18px; }
+    #fechamento p  { color: rgba(255,255,255,0.7); line-height: 1.75; }
+    #fechamento p + p { margin-top: 14px; }
+
+    .linha-ouro {
+      width: 48px;
+      height: 2px;
+      background: var(--ouro);
+      margin: 28px 0;
+    }
+
+    .assinatura {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 24px;
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .assinatura img {
+      height: 28px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: 0.5;
+    }
+    .assinatura p {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.4;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: #111;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── UTILITÁRIOS ────────────────────────────────────────── */
+    .mt    { margin-top: 20px; }
+    .mt-sm { margin-top: 12px; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <img src="https://www.vistacampinas.com.br/assets/images/logo-vista-campinas.png"
+       alt="Vista Campinas" class="nav-logo"
+       onerror="this.style.display='none'" />
+  <div class="nav-divider"></div>
+  <a href="#realidade">Onde Estamos</a>
+  <a href="#problema">O que Podemos Melhorar</a>
+  <a href="#proposta">Como Chegar Lá</a>
+  <a href="#fase0">Primeiro Passo</a>
+  <a href="#garantias">Como Funciona</a>
+  <a href="#fechamento">Conclusão</a>
+</nav>
+
+<!-- CAPA -->
+<section id="capa">
+  <div class="wrapper">
+    <img src="https://www.vistacampinas.com.br/assets/images/logo-vista-campinas.png"
+         alt="Vista Campinas" class="capa-logo"
+         onerror="this.style.display='none'" />
+    <p class="label">Uma iniciativa para o Presidente e Conselho</p>
+    <h1>Um condomínio que se <em>comunica bem</em> é um condomínio melhor para todos</h1>
+    <p class="subtitulo">
+      Esta proposta apresenta um caminho simples e incremental para evoluirmos juntos a forma como nos comunicamos — valorizando o trabalho da administração e facilitando o dia a dia dos moradores.
+    </p>
+    <div class="capa-card">
+      <span class="cc-icon">🤝</span>
+      <p>Uma ideia de morador para morador. Sem custo para o condomínio, sem substituir a administração — apenas um apoio para que a informação chegue melhor a todos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section id="realidade" class="bg-branco">
+  <div class="wrapper">
+    <div class="sec-header">
+      <p class="label">Onde estamos</p>
+      <h2>Temos uma base sólida para crescer</h2>
+      <p>Nossa administração funciona. Temos gestão ativa, documentos organizados e canais de comunicação em operação. A questão é simples: como fazer essa informação chegar ainda melhor aos 300 moradores?</p>
+    </div>
+
+    <div class="impacto">
+      <span class="num">300+</span>
+      <p class="desc">moradores que querem estar informados — e merecem receber a informação de forma clara e organizada</p>
+    </div>
+
+    <div class="cards-lista">
+      <div class="card-r">
+        <span class="ico">💬</span>
+        <div>
+          <strong>O WhatsApp cumpre um papel, mas tem limites</strong>
+          <p>Com mais de 300 pessoas, mensagens importantes naturalmente se misturam com conversas do dia a dia. Não é culpa de ninguém — é a natureza da ferramenta.</p>
+        </div>
+      </div>
+      <div class="card-r">
+        <span class="ico">🔁</span>
+        <div>
+          <strong>Dúvidas que poderiam ser respondidas uma única vez</strong>
+          <p>Perguntas sobre regras, boletos e prestadores são frequentes. Com as informações bem organizadas, o morador encontra a resposta sozinho — e a administração ganha tempo para o que importa.</p>
+        </div>
+      </div>
+      <div class="card-r">
+        <span class="ico">📄</span>
+        <div>
+          <strong>Documentos que existem, mas poucos conhecem</strong>
+          <p>Convenção, regulamento interno, atas e comunicados estão disponíveis — mas a maioria dos moradores não sabe onde encontrá-los. Com melhor acesso, a própria convivência melhora.</p>
+        </div>
+      </div>
+      <div class="card-r">
+        <span class="ico">📌</span>
+        <div>
+          <strong>Uma oportunidade de tornar o condomínio ainda melhor</strong>
+          <p>Com canais organizados e informação acessível, moradores e administração têm menos atritos, mais clareza e mais confiança mútua.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANÁLISE -->
+<section id="problema" class="bg-creme">
+  <div class="wrapper">
+    <div class="sec-header">
+      <p class="label">O que podemos melhorar</p>
+      <h2>Pequenas mudanças, grande impacto</h2>
+      <p>Não precisamos mudar a gestão — só precisamos organizar melhor como a informação flui. São ajustes simples com benefícios concretos para todos.</p>
+    </div>
+
+    <div class="grid-prob">
+      <div class="prob-item">
+        <strong>Para os moradores</strong>
+        <p>Encontrar respostas sem precisar perguntar. Saber o que está acontecendo no condomínio.</p>
+      </div>
+      <div class="prob-item">
+        <strong>Para a administração</strong>
+        <p>Menos perguntas repetidas, mais tempo para o que realmente importa na gestão.</p>
+      </div>
+      <div class="prob-item">
+        <strong>Para a convivência</strong>
+        <p>Informação clara reduz mal-entendidos e conflitos que poderiam ser evitados.</p>
+      </div>
+      <div class="prob-item">
+        <strong>Para o patrimônio</strong>
+        <p>Um condomínio bem comunicado valoriza. Moradores informados cuidam melhor dos espaços.</p>
+      </div>
+      <div class="prob-item">
+        <strong>Para a transparência</strong>
+        <p>Decisões, obras e finanças comunicadas com clareza geram mais confiança na gestão.</p>
+      </div>
+      <div class="prob-item">
+        <strong>Para a memória institucional</strong>
+        <p>Informações organizadas ficam disponíveis para consulta, mesmo depois de anos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPOSTA -->
+<section id="proposta" class="bg-branco">
+  <div class="wrapper">
+    <div class="sec-header">
+      <p class="label">Como chegar lá</p>
+      <h2>Um caminho construído junto, passo a passo</h2>
+    </div>
+
+    <div class="proposta-destaque">
+      <span class="ouro-text">A ideia é simples: começar pequeno, aprender com cada etapa e só avançar quando todos estiverem confortáveis.</span>
+      <p>Nada é imposto. Cada fase depende da aprovação e do alinhamento com o Presidente e o Conselho antes de seguir em frente.</p>
+    </div>
+
+    <div class="fases">
+      <div class="fase">
+        <div class="fase-eixo">
+          <div class="fase-num atual">0</div>
+          <div class="fase-conector"></div>
+        </div>
+        <div class="fase-conteudo">
+          <p class="fase-titulo">Aprovação e alinhamento</p>
+          <p class="fase-desc">Apresentar a proposta ao Presidente e Conselho, definir os limites do projeto e obter o aval para iniciar.</p>
+          <span class="fase-badge badge-atual">Estamos aqui</span>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="fase-eixo">
+          <div class="fase-num prox">1</div>
+          <div class="fase-conector"></div>
+        </div>
+        <div class="fase-conteudo">
+          <p class="fase-titulo">Jornal digital periódico</p>
+          <p class="fase-desc">Criação de um informativo digital regular com obras, agenda, financeiro simplificado, dicas e comunicados — com identidade visual e linguagem consistentes.</p>
+          <span class="fase-badge badge-prox">Próxima fase</span>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="fase-eixo">
+          <div class="fase-num fut">2</div>
+          <div class="fase-conector"></div>
+        </div>
+        <div class="fase-conteudo">
+          <p class="fase-titulo">Base de conhecimento organizada</p>
+          <p class="fase-desc">Organização de todos os documentos do condomínio — Convenção, Regulamento, Atas, Comunicados — em um repositório acessível e estruturado.</p>
+          <span class="fase-badge badge-fut">Fase futura</span>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="fase-eixo">
+          <div class="fase-num fut">3</div>
+          <div class="fase-conector"></div>
+        </div>
+        <div class="fase-conteudo">
+          <p class="fase-titulo">Assistente inteligente de dúvidas</p>
+          <p class="fase-desc">Ferramenta baseada em inteligência artificial que responde dúvidas dos moradores utilizando exclusivamente os documentos oficiais do condomínio — citando sempre a fonte.</p>
+          <span class="fase-badge badge-fut">Fase futura</span>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="fase-eixo">
+          <div class="fase-num fut">4</div>
+          <div class="fase-conector"></div>
+        </div>
+        <div class="fase-conteudo">
+          <p class="fase-titulo">Canais oficiais estruturados</p>
+          <p class="fase-desc">Definição e organização dos canais entre moradores e administração: finalidade, regras, fluxos e boas práticas de atendimento.</p>
+          <span class="fase-badge badge-fut">Fase futura</span>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="fase-eixo">
+          <div class="fase-num fut">5</div>
+          <div class="fase-conector"></div>
+        </div>
+        <div class="fase-conteudo">
+          <p class="fase-titulo">Evolução contínua</p>
+          <p class="fase-desc">Pesquisas com moradores, painel de indicadores para a administração, automações e novas aplicações — apenas após as bases anteriores estarem sólidas.</p>
+          <span class="fase-badge badge-fut">Fase futura</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÓXIMO PASSO -->
+<section id="fase0" class="bg-creme">
+  <div class="wrapper">
+    <div class="sec-header">
+      <p class="label">Primeiro passo</p>
+      <h2>Por onde começar</h2>
+      <p>Gostaria de conversar sobre essa ideia e, se houver interesse, tentar juntos uma primeira edição do informativo para ver como fica.</p>
+    </div>
+
+    <div class="pedido-card">
+      <h3>O que gostaríamos de combinar</h3>
+      <ul class="check-lista">
+        <li>Entendimento compartilhado de que melhorar a comunicação beneficia a todos</li>
+        <li>Autorização para criar um informativo digital experimental (Fase 1)</li>
+        <li>Alinhamento sobre o que pode ser comunicado e como</li>
+        <li>Um ponto de contato na administração para revisão do conteúdo</li>
+        <li>Uma conversa de avaliação após as primeiras edições</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <span class="ico">🌱</span>
+      <div>
+        <strong>Sem pressa, sem pressão</strong>
+        <p>Cada etapa só avança quando o Presidente e o Conselho estiverem satisfeitos com a anterior. O projeto pode pausar ou encerrar a qualquer momento, sem nenhum impacto para o condomínio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIAS -->
+<section id="garantias" class="bg-branco">
+  <div class="wrapper">
+    <div class="sec-header">
+      <p class="label">Como funciona</p>
+      <h2>Alguns pontos importantes para deixar claros</h2>
+      <p>Antes de qualquer coisa, estes são os princípios que guiam o projeto.</p>
+    </div>
+
+    <div class="grid-gar">
+      <div class="gar-card">
+        <span class="ico">💰</span>
+        <strong>Sem custo para o condomínio</strong>
+        <p>Toda a infraestrutura e hospedagem são por conta do idealizador. O condomínio não desembolsa nada.</p>
+      </div>
+      <div class="gar-card">
+        <span class="ico">🔒</span>
+        <strong>Privacidade dos moradores respeitada</strong>
+        <p>Nenhum dado pessoal ou financeiro será tratado sem aprovação explícita da administração.</p>
+      </div>
+      <div class="gar-card">
+        <span class="ico">📋</span>
+        <strong>Dentro das normas do condomínio</strong>
+        <p>Todo o conteúdo seguirá a Convenção, o Regulamento e as deliberações do Conselho.</p>
+      </div>
+      <div class="gar-card">
+        <span class="ico">🤝</span>
+        <strong>A administração sempre no comando</strong>
+        <p>Nada é publicado sem revisão e aprovação da administração. Este projeto apoia, não substitui.</p>
+      </div>
+      <div class="gar-card">
+        <span class="ico">🔄</span>
+        <strong>Pode pausar ou encerrar a qualquer hora</strong>
+        <p>Se algo não estiver funcionando bem, o Conselho pode pedir ajustes ou encerrar sem nenhuma consequência.</p>
+      </div>
+      <div class="gar-card">
+        <span class="ico">👁️</span>
+        <strong>Tudo à vista</strong>
+        <p>Todo o conteúdo e toda a tecnologia usada ficam disponíveis para revisão pelo Presidente e pelo Conselho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FECHAMENTO -->
+<section id="fechamento">
+  <div class="wrapper">
+    <p class="label">Conclusão</p>
+    <h2>Um condomínio melhor para todos nós.</h2>
+    <div class="linha-ouro"></div>
+    <p>Este projeto nasceu do desejo simples de ver o Vista Campinas funcionar ainda melhor — não apenas na gestão, mas na experiência de morar aqui.</p>
+    <p>Quando os moradores estão bem informados, a convivência melhora, a administração trabalha com menos atrito e o condomínio como um todo se fortalece.</p>
+    <p>Estamos abertos a ouvir sugestões, ajustar o que for necessário e construir isso juntos, no ritmo que o Presidente e o Conselho entenderem mais adequado.</p>
+
+    <div class="assinatura">
+      <img src="https://www.vistacampinas.com.br/assets/images/logo-vista-campinas.png"
+           alt="Vista Campinas"
+           onerror="this.style.display='none'" />
+      <p>Residencial Vista Campinas<br>Proposta Fase 0 · 2025</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Residencial Vista Campinas · Projeto Comunicação Inteligente · Proposta Fase 0
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const links    = document.querySelectorAll('nav a');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('ativo'));
+        const l = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (l) l.classList.add('ativo');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>
